@@ -15,6 +15,7 @@ jobs:
           mkdir -p ~/gki/kernel && cd ~/gki/kernel
           git init
           git remote add origin https://googlesource.com
+          
           git fetch --depth=1 origin 4ea09a298bb4
           git checkout FETCH_HEAD
           echo "-android12-9-00019-g4ea09a298bb4-ab12292661" > localversion
