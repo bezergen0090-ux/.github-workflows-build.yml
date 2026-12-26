@@ -8,7 +8,7 @@ jobs:
       - name: Install dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev curl python3 git clang lld llvm
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev curl python3 git
 
       - name: Download exact GKI 5.10.209 commit
         run: |
@@ -19,12 +19,19 @@ jobs:
           git checkout FETCH_HEAD
           echo "-android12-9-00019-g4ea09a298bb4-ab12292661" > localversion
 
+      - name: Download correct Clang toolchain
+        run: |
+          mkdir -p ~/toolchain && cd ~/toolchain
+          curl -L -o clang.tar.gz https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-kernel-build-2022/clang-r416183b.tar.gz
+          tar -xzf clang.tar.gz
+
       - name: Configure and build mt7601u.ko
         run: |
           cd ~/gki/kernel
+          export PATH=~/toolchain/bin:$PATH
           make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
           ./scripts/config --enable CONFIG_MAC80211
-          ./scripts/config --module CONFIG_MT7601U 
+          ./scripts/config --module CONFIG_MT7601U
           ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
           make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 olddefconfig
           make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 modules_prepare
