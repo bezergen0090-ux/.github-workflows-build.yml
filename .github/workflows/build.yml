@@ -1,3 +1,15 @@
+name: Build mt7601u.ko for GKI 5.10.209
+on: [workflow_dispatch]
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev curl python3 git clang lld llvm
+
       - name: Download exact GKI 5.10.209 commit
         run: |
           mkdir -p ~/gki/kernel && cd ~/gki/kernel
@@ -6,4 +18,19 @@
           git fetch --depth=1 origin android12-5.10-2024-05_r1
           git checkout FETCH_HEAD
           echo "-android12-9-00019-g4ea09a298bb4-ab12292661" > localversion
-          
+
+      - name: Configure and build mt7601u.ko
+        run: |
+          cd ~/gki/kernel
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
+          ./scripts/config --enable CONFIG_MAC80211
+          ./scripts/config --module CONFIG_MT7601U
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 olddefconfig
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 modules_prepare
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 M=drivers/net/wireless/mediatek/mt7601u modules
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: mt7601u-module
+          path: ~/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
