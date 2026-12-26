@@ -14,7 +14,7 @@ jobs:
         run: |
           mkdir -p ~/gki/kernel && cd ~/gki/kernel
           git init
-          git remote add origin https://googlesource.com
+          git remote add origin https://android.googlesource.com/kernel/common
           
           git fetch --depth=1 origin 4ea09a298bb4
           git checkout FETCH_HEAD
