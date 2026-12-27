@@ -1,15 +1,10 @@
 name: Build mt7601u.ko for GKI 5.10.209
 on: [workflow_dispatch]
 
-permissions:
-  contents: write
-
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
-      - uses: actions/checkout@v4
-
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -33,63 +28,24 @@ jobs:
           echo "clang-r416183b/*" > .git/info/sparse-checkout
           git fetch --filter=blob:none --depth=1 origin 8fd13dca1a6dfbc43fc54b2408d49199981c387b
           git checkout FETCH_HEAD
-          ls -la clang-r416183b/bin
 
       - name: Configure and build mt7601u.ko
-        id: build_mod
-        continue-on-error: true
         run: |
-          {
-            cd ~/gki/kernel
-            export PATH=/home/runner/toolchain/clang-repo/clang-r416183b/bin:$PATH
-            echo "=== clang identity ==="
-            which clang
-            clang --version
-            file "$(which clang)"
-            echo "=== starting build ==="
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- gki_defconfig
-            ./scripts/config --enable CONFIG_WLAN
-            ./scripts/config --enable CONFIG_CFG80211
-            ./scripts/config --enable CONFIG_MAC80211
-            ./scripts/config --enable CONFIG_USB
-            ./scripts/config --enable CONFIG_WLAN_VENDOR_MEDIATEK
-            ./scripts/config --module CONFIG_MT7601U
-            ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt7601u modules
-          } > /tmp/build.log 2>&1
-
-      - name: Save debug log on failure
-        if: steps.build_mod.outcome == 'failure'
-        run: |
-          mkdir -p debug
-          tail -c 60000 /tmp/build.log > debug/build.log
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@users.noreply.github.com"
-          git add debug/build.log
-          git commit -m "ci: save build debug log"
-          git push
-          exit 1
-
-      - name: Debug - verify ko file exists
-        if: always()
-        run: |
-          mkdir -p debug
-          {
-            echo "=== find all .ko files ==="
-            find /home/runner/gki/kernel -name "*.ko" 2>&1
-            echo "=== target dir listing ==="
-            ls -la /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/ 2>&1
-          } > debug/ko_check.log
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@users.noreply.github.com"
-          git add debug/ko_check.log
-          git commit -m "ci: verify ko file location" || echo "nothing new"
-          git push || echo "push failed"
+          cd ~/gki/kernel
+          export PATH=/home/runner/toolchain/clang-repo/clang-r416183b/bin:$PATH
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- gki_defconfig
+          ./scripts/config --enable CONFIG_WLAN
+          ./scripts/config --enable CONFIG_CFG80211
+          ./scripts/config --enable CONFIG_MAC80211
+          ./scripts/config --enable CONFIG_USB
+          ./scripts/config --enable CONFIG_WLAN_VENDOR_MEDIATEK
+          ./scripts/config --module CONFIG_MT7601U
+          ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
+          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt7601u modules
 
       - name: Upload artifact
-        if: steps.build_mod.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: mt7601u-module
