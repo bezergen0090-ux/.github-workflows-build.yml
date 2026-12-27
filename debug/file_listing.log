@@ -1,0 +1,253 @@
+=== find .ko files ===
+=== mt7601u dir contents ===
+total 264
+drwxr-xr-x 2 runner runner  4096 Dec 27 12:49 .
+drwxr-xr-x 4 runner runner  4096 Dec 27 12:48 ..
+-rw-r--r-- 1 runner runner   229 Dec 27 12:49 .Module.symvers.cmd
+-rw-r--r-- 1 runner runner   141 Dec 27 12:49 .modules.order.cmd
+-rw-r--r-- 1 runner runner   202 Dec 27 12:48 Kconfig
+-rw-r--r-- 1 runner runner   215 Dec 27 12:48 Makefile
+-rw-r--r-- 1 runner runner     0 Dec 27 12:49 Module.symvers
+-rw-r--r-- 1 runner runner  1245 Dec 27 12:48 core.c
+-rw-r--r-- 1 runner runner  4072 Dec 27 12:48 debugfs.c
+-rw-r--r-- 1 runner runner 12050 Dec 27 12:48 dma.c
+-rw-r--r-- 1 runner runner  2974 Dec 27 12:48 dma.h
+-rw-r--r-- 1 runner runner  9609 Dec 27 12:48 eeprom.c
+-rw-r--r-- 1 runner runner  3131 Dec 27 12:48 eeprom.h
+-rw-r--r-- 1 runner runner 14963 Dec 27 12:48 init.c
+-rw-r--r-- 1 runner runner  4922 Dec 27 12:48 initvals.h
+-rw-r--r-- 1 runner runner  7472 Dec 27 12:48 initvals_phy.h
+-rw-r--r-- 1 runner runner 15056 Dec 27 12:48 mac.c
+-rw-r--r-- 1 runner runner  4547 Dec 27 12:48 mac.h
+-rw-r--r-- 1 runner runner 10789 Dec 27 12:48 main.c
+-rw-r--r-- 1 runner runner 12809 Dec 27 12:48 mcu.c
+-rw-r--r-- 1 runner runner  1874 Dec 27 12:48 mcu.h
+-rw-r--r-- 1 runner runner     0 Dec 27 12:49 modules.order
+-rw-r--r-- 1 runner runner  9236 Dec 27 12:48 mt7601u.h
+-rw-r--r-- 1 runner runner 30892 Dec 27 12:48 phy.c
+-rw-r--r-- 1 runner runner 19279 Dec 27 12:48 regs.h
+-rw-r--r-- 1 runner runner   259 Dec 27 12:48 trace.c
+-rw-r--r-- 1 runner runner  9358 Dec 27 12:48 trace.h
+-rw-r--r-- 1 runner runner  8946 Dec 27 12:48 tx.c
+-rw-r--r-- 1 runner runner  9841 Dec 27 12:48 usb.c
+-rw-r--r-- 1 runner runner  1759 Dec 27 12:48 usb.h
+-rw-r--r-- 1 runner runner   590 Dec 27 12:48 util.c
+=== tail of build.log ===
+  HOSTCC  scripts/basic/fixdep
+  HOSTCC  scripts/kconfig/conf.o
+  HOSTCC  scripts/kconfig/confdata.o
+  HOSTCC  scripts/kconfig/expr.o
+  LEX     scripts/kconfig/lexer.lex.c
+  YACC    scripts/kconfig/parser.tab.[ch]
+  HOSTCC  scripts/kconfig/lexer.lex.o
+  HOSTCC  scripts/kconfig/parser.tab.o
+  HOSTCC  scripts/kconfig/preprocess.o
+  HOSTCC  scripts/kconfig/symbol.o
+  HOSTCC  scripts/kconfig/util.o
+  HOSTLD  scripts/kconfig/conf
+#
+# configuration written to .config
+#
+#
+# configuration written to .config
+#
+arch/arm64/Makefile:44: Detected assembler with broken .inst; disassembly will be unreliable
+  SYNC    include/config/auto.conf.cmd
+arch/arm64/Makefile:44: Detected assembler with broken .inst; disassembly will be unreliable
+  HOSTCC  scripts/dtc/dtc.o
+  HOSTCC  scripts/dtc/flattree.o
+  HOSTCC  scripts/dtc/fstree.o
+  HOSTCC  scripts/dtc/data.o
+  HOSTCC  scripts/dtc/livetree.o
+  HOSTCC  scripts/dtc/treesource.o
+  HOSTCC  scripts/dtc/srcpos.o
+  HOSTCC  scripts/dtc/checks.o
+  HOSTCC  scripts/dtc/util.o
+  LEX     scripts/dtc/dtc-lexer.lex.c
+  YACC    scripts/dtc/dtc-parser.tab.[ch]
+  HOSTCC  scripts/dtc/dtc-lexer.lex.o
+  HOSTCC  scripts/dtc/dtc-parser.tab.o
+  HOSTCC  scripts/dtc/yamltree.o
+  HOSTLD  scripts/dtc/dtc
+  HOSTCC  scripts/genksyms/genksyms.o
+  YACC    scripts/genksyms/parse.tab.[ch]
+  HOSTCC  scripts/genksyms/parse.tab.o
+  LEX     scripts/genksyms/lex.lex.c
+  HOSTCC  scripts/genksyms/lex.lex.o
+  HOSTLD  scripts/genksyms/genksyms
+  HOSTCC  scripts/selinux/genheaders/genheaders
+  HOSTCC  scripts/selinux/mdp/mdp
+  HOSTCC  scripts/kallsyms
+  HOSTCC  scripts/sorttable
+  HOSTCC  scripts/asn1_compiler
+  HOSTCC  scripts/extract-cert
+  WRAP    arch/arm64/include/generated/uapi/asm/kvm_para.h
+  WRAP    arch/arm64/include/generated/uapi/asm/errno.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ioctl.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ioctls.h
+  WRAP    arch/arm64/include/generated/uapi/asm/ipcbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/msgbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/poll.h
+  WRAP    arch/arm64/include/generated/uapi/asm/resource.h
+  WRAP    arch/arm64/include/generated/uapi/asm/sembuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/shmbuf.h
+  WRAP    arch/arm64/include/generated/uapi/asm/siginfo.h
+  WRAP    arch/arm64/include/generated/uapi/asm/socket.h
+  WRAP    arch/arm64/include/generated/uapi/asm/sockios.h
+  WRAP    arch/arm64/include/generated/uapi/asm/stat.h
+  WRAP    arch/arm64/include/generated/uapi/asm/swab.h
+  WRAP    arch/arm64/include/generated/uapi/asm/termbits.h
+  WRAP    arch/arm64/include/generated/uapi/asm/termios.h
+  WRAP    arch/arm64/include/generated/uapi/asm/types.h
+  WRAP    arch/arm64/include/generated/asm/early_ioremap.h
+  WRAP    arch/arm64/include/generated/asm/mcs_spinlock.h
+  WRAP    arch/arm64/include/generated/asm/qrwlock.h
+  WRAP    arch/arm64/include/generated/asm/qspinlock.h
+  WRAP    arch/arm64/include/generated/asm/set_memory.h
+  WRAP    arch/arm64/include/generated/asm/user.h
+  WRAP    arch/arm64/include/generated/asm/bugs.h
+  WRAP    arch/arm64/include/generated/asm/delay.h
+  WRAP    arch/arm64/include/generated/asm/div64.h
+  WRAP    arch/arm64/include/generated/asm/dma-mapping.h
+  WRAP    arch/arm64/include/generated/asm/dma.h
+  WRAP    arch/arm64/include/generated/asm/emergency-restart.h
+  WRAP    arch/arm64/include/generated/asm/hw_irq.h
+  WRAP    arch/arm64/include/generated/asm/irq_regs.h
+  WRAP    arch/arm64/include/generated/asm/kdebug.h
+  WRAP    arch/arm64/include/generated/asm/kmap_types.h
+  WRAP    arch/arm64/include/generated/asm/local.h
+  WRAP    arch/arm64/include/generated/asm/local64.h
+  WRAP    arch/arm64/include/generated/asm/mm-arch-hooks.h
+  WRAP    arch/arm64/include/generated/asm/mmiowb.h
+  WRAP    arch/arm64/include/generated/asm/msi.h
+  WRAP    arch/arm64/include/generated/asm/serial.h
+  WRAP    arch/arm64/include/generated/asm/switch_to.h
+  WRAP    arch/arm64/include/generated/asm/trace_clock.h
+  WRAP    arch/arm64/include/generated/asm/unaligned.h
+  WRAP    arch/arm64/include/generated/asm/vga.h
+  UPD     include/config/kernel.release
+  UPD     include/generated/uapi/linux/version.h
+  UPD     include/generated/utsrelease.h
+  CC      scripts/mod/empty.o
+  HOSTCC  scripts/mod/mk_elfconfig
+  MKELF   scripts/mod/elfconfig.h
+  HOSTCC  scripts/mod/modpost.o
+  CC      scripts/mod/devicetable-offsets.s
+  UPD     scripts/mod/devicetable-offsets.h
+  HOSTCC  scripts/mod/file2alias.o
+  HOSTCC  scripts/mod/sumversion.o
+  HOSTLD  scripts/mod/modpost
+  CC      kernel/bounds.s
+In file included from kernel/bounds.c:10:
+In file included from ./include/linux/page-flags.h:10:
+In file included from ./include/linux/bug.h:5:
+In file included from ./arch/arm64/include/asm/bug.h:26:
+In file included from ./include/asm-generic/bug.h:20:
+In file included from ./include/linux/kernel.h:12:
+In file included from ./include/linux/bitops.h:29:
+In file included from ./arch/arm64/include/asm/bitops.h:26:
+In file included from ./include/asm-generic/bitops/atomic.h:5:
+In file included from ./include/linux/atomic.h:7:
+In file included from ./arch/arm64/include/asm/atomic.h:16:
+In file included from ./arch/arm64/include/asm/cmpxchg.h:14:
+In file included from ./arch/arm64/include/asm/lse.h:16:
+./arch/arm64/include/asm/atomic_lse.h:364:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(w, b,     ,  8,   )
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+./arch/arm64/include/asm/atomic_lse.h:364:1: error: unknown register name 'x1' in asm
+./arch/arm64/include/asm/atomic_lse.h:347:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x1 asm ("x1") = old;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:364:1: error: unknown register name 'x2' in asm
+./arch/arm64/include/asm/atomic_lse.h:348:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x2 asm ("x2") = new;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:365:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(w, h,     , 16,   )
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+./arch/arm64/include/asm/atomic_lse.h:365:1: error: unknown register name 'x1' in asm
+./arch/arm64/include/asm/atomic_lse.h:347:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x1 asm ("x1") = old;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:365:1: error: unknown register name 'x2' in asm
+./arch/arm64/include/asm/atomic_lse.h:348:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x2 asm ("x2") = new;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:366:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(w,  ,     , 32,   )
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+./arch/arm64/include/asm/atomic_lse.h:366:1: error: unknown register name 'x1' in asm
+./arch/arm64/include/asm/atomic_lse.h:347:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x1 asm ("x1") = old;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:366:1: error: unknown register name 'x2' in asm
+./arch/arm64/include/asm/atomic_lse.h:348:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x2 asm ("x2") = new;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:367:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(x,  ,     , 64,   )
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+./arch/arm64/include/asm/atomic_lse.h:367:1: error: unknown register name 'x1' in asm
+./arch/arm64/include/asm/atomic_lse.h:347:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x1 asm ("x1") = old;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:367:1: error: unknown register name 'x2' in asm
+./arch/arm64/include/asm/atomic_lse.h:348:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x2 asm ("x2") = new;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:368:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(w, b, acq_,  8,  a, "memory")
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+./arch/arm64/include/asm/atomic_lse.h:368:1: error: unknown register name 'x1' in asm
+./arch/arm64/include/asm/atomic_lse.h:347:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x1 asm ("x1") = old;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:368:1: error: unknown register name 'x2' in asm
+./arch/arm64/include/asm/atomic_lse.h:348:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x2 asm ("x2") = new;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:369:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(w, h, acq_, 16,  a, "memory")
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+./arch/arm64/include/asm/atomic_lse.h:369:1: error: unknown register name 'x1' in asm
+./arch/arm64/include/asm/atomic_lse.h:347:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x1 asm ("x1") = old;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:369:1: error: unknown register name 'x2' in asm
+./arch/arm64/include/asm/atomic_lse.h:348:25: note: expanded from macro '__CMPXCHG_CASE'
+        register u##sz x2 asm ("x2") = new;                             \
+                               ^
+./arch/arm64/include/asm/atomic_lse.h:370:1: error: unknown register name 'x0' in asm
+__CMPXCHG_CASE(w,  , acq_, 32,  a, "memory")
+^
+./arch/arm64/include/asm/atomic_lse.h:346:33: note: expanded from macro '__CMPXCHG_CASE'
+        register unsigned long x0 asm ("x0") = (unsigned long)ptr;      \
+                                       ^
+fatal error: too many errors emitted, stopping now [-ferror-limit=]
+20 errors generated.
+make[1]: *** [scripts/Makefile.build:117: kernel/bounds.s] Error 1
+make: *** [Makefile:1347: prepare0] Error 2
+arch/arm64/Makefile:44: Detected assembler with broken .inst; disassembly will be unreliable
+WARNING: Symbol version dump "Module.symvers" is missing.
+         Modules may not have dependencies or modversions.
+  MODPOST drivers/net/wireless/mediatek/mt7601u/Module.symvers
+WARNING: modpost: Symbol info of vmlinux is missing. Unresolved symbol check will be entirely skipped.
+build exit code: 0
