@@ -10,11 +10,6 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y build-essential bc bison flex libssl-dev libelf-dev curl python3 git
-
       - name: Download exact GKI 5.10.209 commit
         run: |
           mkdir -p ~/gki/kernel && cd ~/gki/kernel
@@ -24,73 +19,19 @@ jobs:
           git checkout FETCH_HEAD
           echo "-android12-9-00019-g4ea09a298bb4-ab12292661" > localversion
 
-      - name: Download correct Clang toolchain
-        id: clang_dl
-        run: |
-          mkdir -p ~/toolchain/clang-repo && cd ~/toolchain/clang-repo
-          git init
-          git remote add origin https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86
-          git config core.sparseCheckout true
-          echo "clang-r416183b/*" > .git/info/sparse-checkout
-          git fetch --filter=blob:none --depth=1 origin 8fd13dca1a6dfbc43fc54b2408d49199981c387b
-          git checkout FETCH_HEAD
-          ls -la clang-r416183b/bin
-
-      - name: Configure and build mt7601u.ko
-        id: build_mod
-        continue-on-error: true
-        run: |
-          set +e
-          {
-            cd ~/gki/kernel
-            export PATH=~/toolchain/clang-repo/clang-r416183b/bin:$PATH
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
-            ./scripts/config --enable CONFIG_MAC80211
-            ./scripts/config --module CONFIG_MT7601U
-            ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 olddefconfig
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 modules_prepare
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 M=drivers/net/wireless/mediatek/mt7601u modules
-          } > /tmp/build.log 2>&1
-          RC=$?
-          echo "build exit code: $RC" >> /tmp/build.log
-          if [ $RC -ne 0 ]; then
-            exit 1
-          fi
-
-      - name: Debug - list build output files
-        if: always()
+      - name: Check required clang version
         run: |
           mkdir -p debug
           {
-            echo "=== find .ko files ==="
-            find /home/runner/gki/kernel -name "*.ko" 2>&1
-            echo "=== mt7601u dir contents ==="
-            ls -la /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/ 2>&1
-            echo "=== tail of build.log ==="
-            tail -c 20000 /tmp/build.log 2>&1
-          } > debug/file_listing.log
+            echo "=== build.config.constants ==="
+            cat ~/gki/kernel/build.config.constants 2>&1
+            echo "=== build.config.common (grep CLANG) ==="
+            grep -i clang ~/gki/kernel/build.config.common 2>&1
+            echo "=== build.config.gki.aarch64 (grep CLANG) ==="
+            grep -i clang ~/gki/kernel/build.config.gki.aarch64 2>&1
+          } > debug/clang_version.log
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add debug/file_listing.log
-          git commit -m "ci: debug file listing" || echo "nothing to commit"
-          git push || echo "push failed"
-
-      - name: Save debug log on failure
-        if: steps.build_mod.outcome == 'failure'
-        run: |
-          mkdir -p debug
-          tail -c 60000 /tmp/build.log > debug/build.log
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@users.noreply.github.com"
-          git add debug/build.log
-          git commit -m "ci: save build debug log"
+          git add debug/clang_version.log
+          git commit -m "ci: check required clang version"
           git push
-          exit 1
-
-      - name: Upload artifact
-        if: steps.build_mod.outcome == 'success'
-        uses: actions/upload-artifact@v4
-        with:
-          name: mt7601u-module
-          path: /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
