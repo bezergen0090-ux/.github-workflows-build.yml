@@ -21,15 +21,16 @@ jobs:
 
       - name: Check required clang version
         run: |
+          set +e
           mkdir -p debug
           {
+            echo "=== ls kernel root ==="
+            ls -la ~/gki/kernel | grep build
             echo "=== build.config.constants ==="
-            cat ~/gki/kernel/build.config.constants 2>&1
-            echo "=== build.config.common (grep CLANG) ==="
-            grep -i clang ~/gki/kernel/build.config.common 2>&1
-            echo "=== build.config.gki.aarch64 (grep CLANG) ==="
-            grep -i clang ~/gki/kernel/build.config.gki.aarch64 2>&1
-          } > debug/clang_version.log
+            cat ~/gki/kernel/build.config.constants
+            echo "=== all build.config* grep CLANG ==="
+            grep -ri clang ~/gki/kernel/build.config* /dev/null
+          } > debug/clang_version.log 2>&1
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git add debug/clang_version.log
