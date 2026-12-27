@@ -1,0 +1,34 @@
+=== find all .ko files ===
+=== target dir listing ===
+total 264
+drwxr-xr-x 2 runner runner  4096 Dec 27 13:06 .
+drwxr-xr-x 4 runner runner  4096 Dec 27 13:04 ..
+-rw-r--r-- 1 runner runner   233 Dec 27 13:06 .Module.symvers.cmd
+-rw-r--r-- 1 runner runner   141 Dec 27 13:06 .modules.order.cmd
+-rw-r--r-- 1 runner runner   202 Dec 27 13:04 Kconfig
+-rw-r--r-- 1 runner runner   215 Dec 27 13:04 Makefile
+-rw-r--r-- 1 runner runner     0 Dec 27 13:06 Module.symvers
+-rw-r--r-- 1 runner runner  1245 Dec 27 13:04 core.c
+-rw-r--r-- 1 runner runner  4072 Dec 27 13:04 debugfs.c
+-rw-r--r-- 1 runner runner 12050 Dec 27 13:04 dma.c
+-rw-r--r-- 1 runner runner  2974 Dec 27 13:04 dma.h
+-rw-r--r-- 1 runner runner  9609 Dec 27 13:04 eeprom.c
+-rw-r--r-- 1 runner runner  3131 Dec 27 13:04 eeprom.h
+-rw-r--r-- 1 runner runner 14963 Dec 27 13:04 init.c
+-rw-r--r-- 1 runner runner  4922 Dec 27 13:04 initvals.h
+-rw-r--r-- 1 runner runner  7472 Dec 27 13:04 initvals_phy.h
+-rw-r--r-- 1 runner runner 15056 Dec 27 13:04 mac.c
+-rw-r--r-- 1 runner runner  4547 Dec 27 13:04 mac.h
+-rw-r--r-- 1 runner runner 10789 Dec 27 13:04 main.c
+-rw-r--r-- 1 runner runner 12809 Dec 27 13:04 mcu.c
+-rw-r--r-- 1 runner runner  1874 Dec 27 13:04 mcu.h
+-rw-r--r-- 1 runner runner     0 Dec 27 13:06 modules.order
+-rw-r--r-- 1 runner runner  9236 Dec 27 13:04 mt7601u.h
+-rw-r--r-- 1 runner runner 30892 Dec 27 13:04 phy.c
+-rw-r--r-- 1 runner runner 19279 Dec 27 13:04 regs.h
+-rw-r--r-- 1 runner runner   259 Dec 27 13:04 trace.c
+-rw-r--r-- 1 runner runner  9358 Dec 27 13:04 trace.h
+-rw-r--r-- 1 runner runner  8946 Dec 27 13:04 tx.c
+-rw-r--r-- 1 runner runner  9841 Dec 27 13:04 usb.c
+-rw-r--r-- 1 runner runner  1759 Dec 27 13:04 usb.h
+-rw-r--r-- 1 runner runner   590 Dec 27 13:04 util.c
