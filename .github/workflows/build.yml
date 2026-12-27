@@ -75,4 +75,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: mt7601u-module
-          path: ~/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
+          path: /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
