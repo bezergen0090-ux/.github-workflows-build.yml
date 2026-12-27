@@ -1,0 +1,38 @@
+=== ls kernel root ===
+-rw-r--r--   1 runner runner   1327 Dec 27 12:53 Kbuild
+-rw-r--r--   1 runner runner    296 Dec 27 12:53 build.config.aarch64
+-rw-r--r--   1 runner runner    429 Dec 27 12:53 build.config.allmodconfig
+-rw-r--r--   1 runner runner    152 Dec 27 12:53 build.config.allmodconfig.aarch64
+-rw-r--r--   1 runner runner    148 Dec 27 12:53 build.config.allmodconfig.arm
+-rw-r--r--   1 runner runner    151 Dec 27 12:53 build.config.allmodconfig.x86_64
+-rw-r--r--   1 runner runner   1214 Dec 27 12:53 build.config.amlogic
+-rw-r--r--   1 runner runner    198 Dec 27 12:53 build.config.arm
+-rw-r--r--   1 runner runner    378 Dec 27 12:53 build.config.common
+-rw-r--r--   1 runner runner    824 Dec 27 12:53 build.config.db845c
+-rw-r--r--   1 runner runner     63 Dec 27 12:53 build.config.gki
+-rw-r--r--   1 runner runner    106 Dec 27 12:53 build.config.gki-debug.aarch64
+-rw-r--r--   1 runner runner    105 Dec 27 12:53 build.config.gki-debug.x86_64
+-rw-r--r--   1 runner runner   1416 Dec 27 12:53 build.config.gki.aarch64
+-rw-r--r--   1 runner runner    638 Dec 27 12:53 build.config.gki.aarch64.fips140
+-rw-r--r--   1 runner runner    230 Dec 27 12:53 build.config.gki.aarch64.fips140_eval_testing
+-rw-r--r--   1 runner runner    142 Dec 27 12:53 build.config.gki.x86_64
+-rw-r--r--   1 runner runner    664 Dec 27 12:53 build.config.gki_kasan
+-rw-r--r--   1 runner runner    148 Dec 27 12:53 build.config.gki_kasan.aarch64
+-rw-r--r--   1 runner runner    148 Dec 27 12:53 build.config.gki_kasan.x86_64
+-rw-r--r--   1 runner runner    629 Dec 27 12:53 build.config.gki_kprobes
+-rw-r--r--   1 runner runner    151 Dec 27 12:53 build.config.gki_kprobes.aarch64
+-rw-r--r--   1 runner runner    150 Dec 27 12:53 build.config.gki_kprobes.x86_64
+-rw-r--r--   1 runner runner    740 Dec 27 12:53 build.config.hikey960
+-rw-r--r--   1 runner runner    544 Dec 27 12:53 build.config.khwasan
+-rw-r--r--   1 runner runner    478 Dec 27 12:53 build.config.rockchip
+-rw-r--r--   1 runner runner    274 Dec 27 12:53 build.config.x86_64
+=== build.config.constants ===
+cat: /home/runner/gki/kernel/build.config.constants: No such file or directory
+=== all build.config* grep CLANG ===
+/home/runner/gki/kernel/build.config.common:CLANG_PREBUILT_BIN=prebuilts-master/clang/host/linux-x86/clang-r416183b/bin
+/home/runner/gki/kernel/build.config.gki_kasan:         -d LTO_CLANG_THIN \
+/home/runner/gki/kernel/build.config.gki_kasan:         -d LTO_CLANG_FULL \
+/home/runner/gki/kernel/build.config.gki_kasan:         -d CFI_CLANG \
+/home/runner/gki/kernel/build.config.gki_kprobes:         -d LTO_CLANG_THIN \
+/home/runner/gki/kernel/build.config.gki_kprobes:         -d LTO_CLANG_FULL \
+/home/runner/gki/kernel/build.config.gki_kprobes:         -d CFI_CLANG \
