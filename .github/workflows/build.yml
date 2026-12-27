@@ -76,7 +76,7 @@ jobs:
           exit 1
 
       - name: Collect all built .ko files
-        if: steps.build_mod.outcome == 'success'
+        if: always()
         run: |
           mkdir -p /tmp/mt76x0u-modules debug
           {
@@ -84,6 +84,10 @@ jobs:
             find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" 2>&1
             echo "=== config dump section from build.log ==="
             awk "/relevant .config values/,/MODPOST/" /tmp/build.log
+            echo "=== mediatek/Kconfig ==="
+            cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/Kconfig 2>&1
+            echo "=== mt76/Kconfig ==="
+            cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76/Kconfig 2>&1
           } > debug/collect.log
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
