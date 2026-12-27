@@ -88,6 +88,10 @@ jobs:
             cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/Kconfig 2>&1
             echo "=== mt76/Kconfig ==="
             cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76/Kconfig 2>&1
+            echo "=== mt76/mt76x0/Kconfig ==="
+            cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76/mt76x0/Kconfig 2>&1
+            echo "=== .config.old vs .config diff hint: search MT76x0U context ==="
+            grep -B3 -A3 "MT76x0U" /home/runner/gki/kernel/.config 2>&1
           } > debug/collect.log
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
