@@ -1,10 +1,15 @@
-name: Build mt7601u.ko for GKI 5.10.209
+name: Build mt76x0u for GKI 5.10.209
 on: [workflow_dispatch]
+
+permissions:
+  contents: write
 
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v4
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -29,25 +34,56 @@ jobs:
           git fetch --filter=blob:none --depth=1 origin 8fd13dca1a6dfbc43fc54b2408d49199981c387b
           git checkout FETCH_HEAD
 
-      - name: Configure and build mt7601u.ko
+      - name: Configure and build mt76x0u
+        id: build_mod
+        continue-on-error: true
         run: |
-          cd ~/gki/kernel
-          export PATH=/home/runner/toolchain/clang-repo/clang-r416183b/bin:$PATH
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- gki_defconfig
-          ./scripts/config --enable CONFIG_WLAN
-          ./scripts/config --enable CONFIG_CFG80211
-          ./scripts/config --enable CONFIG_MAC80211
-          ./scripts/config --enable CONFIG_USB
-          ./scripts/config --enable CONFIG_WLAN_VENDOR_MEDIATEK
-          ./scripts/config --module CONFIG_MT7601U
-          ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt7601u modules
+          {
+            cd ~/gki/kernel
+            export PATH=/home/runner/toolchain/clang-repo/clang-r416183b/bin:$PATH
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- gki_defconfig
+            ./scripts/config --enable CONFIG_WLAN
+            ./scripts/config --enable CONFIG_CFG80211
+            ./scripts/config --enable CONFIG_MAC80211
+            ./scripts/config --enable CONFIG_USB
+            ./scripts/config --enable CONFIG_WLAN_VENDOR_MEDIATEK
+            ./scripts/config --module CONFIG_MT76_CORE
+            ./scripts/config --module CONFIG_MT76_USB
+            ./scripts/config --module CONFIG_MT76x02_LIB
+            ./scripts/config --module CONFIG_MT76x02_USB
+            ./scripts/config --module CONFIG_MT76x0_COMMON
+            ./scripts/config --module CONFIG_MT76x0U
+            ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+            echo "=== grep MT76 in .config ==="
+            grep MT76 .config
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt76 modules
+          } > /tmp/build.log 2>&1
+
+      - name: Save debug log on failure
+        if: steps.build_mod.outcome == 'failure'
+        run: |
+          mkdir -p debug
+          tail -c 60000 /tmp/build.log > debug/build.log
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add debug/build.log
+          git commit -m "ci: save mt76x0u build debug log"
+          git push
+          exit 1
+
+      - name: Collect all built .ko files
+        if: steps.build_mod.outcome == 'success'
+        run: |
+          mkdir -p /tmp/mt76x0u-modules
+          find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" -exec cp {} /tmp/mt76x0u-modules/ \;
+          ls -la /tmp/mt76x0u-modules/
 
       - name: Upload artifact
+        if: steps.build_mod.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: mt7601u-module
-          path: /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
+          name: mt76x0u-modules
+          path: /tmp/mt76x0u-modules/*.ko
           if-no-files-found: error
