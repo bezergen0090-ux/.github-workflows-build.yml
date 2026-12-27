@@ -1,0 +1,108 @@
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0*   Trying 173.194.206.82:443...
+* Connected to android.googlesource.com (173.194.206.82) port 443 (#0)
+* ALPN, offering h2
+* ALPN, offering http/1.1
+*  CAfile: /etc/ssl/certs/ca-certificates.crt
+*  CApath: /etc/ssl/certs
+* TLSv1.0 (OUT), TLS header, Certificate Status (22):
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Client hello (1):
+} [512 bytes data]
+  0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0* TLSv1.2 (IN), TLS header, Certificate Status (22):
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Server hello (2):
+{ [122 bytes data]
+* TLSv1.2 (IN), TLS header, Finished (20):
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Encrypted Extensions (8):
+{ [15 bytes data]
+* TLSv1.3 (IN), TLS handshake, Certificate (11):
+{ [4133 bytes data]
+* TLSv1.3 (IN), TLS handshake, CERT verify (15):
+{ [79 bytes data]
+* TLSv1.3 (IN), TLS handshake, Finished (20):
+{ [52 bytes data]
+* TLSv1.2 (OUT), TLS header, Finished (20):
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS change cipher, Change cipher spec (1):
+} [1 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.3 (OUT), TLS handshake, Finished (20):
+} [52 bytes data]
+* SSL connection using TLSv1.3 / TLS_AES_256_GCM_SHA384
+* ALPN, server accepted to use h2
+* Server certificate:
+*  subject: CN=*.googlecode.com
+*  start date: Nov 30 08:35:59 2026 GMT
+*  expire date: Feb 22 08:35:58 2027 GMT
+*  subjectAltName: host "android.googlesource.com" matched cert's "*.googlesource.com"
+*  issuer: C=US; O=Google Trust Services; CN=WR2
+*  SSL certificate verify ok.
+* Using HTTP2, server supports multiplexing
+* Connection state changed (HTTP/2 confirmed)
+* Copying HTTP/2 data in stream buffer to connection buffer after upgrade: len=0
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* Using Stream ID: 1 (easy handle 0x55a1b6bf2a00)
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+> GET /platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-kernel-build-2022/clang-r416183b.tar.gz HTTP/2
+> Host: android.googlesource.com
+> user-agent: curl/7.81.0
+> accept: */*
+> 
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [282 bytes data]
+* TLSv1.3 (IN), TLS handshake, Newsession Ticket (4):
+{ [282 bytes data]
+* old SSL session ID is stale, removing
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.2 (OUT), TLS header, Supplemental data (23):
+} [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+< HTTP/2 400 
+< cache-control: no-cache, no-store, max-age=0, must-revalidate
+< content-security-policy: script-src 'nonce-X06nva9fLEUNViWdg_gsoA' 'unsafe-inline' 'strict-dynamic' https: http: 'unsafe-eval';object-src 'none';base-uri 'self';report-uri https://csp.withgoogle.com/csp/gerritcodereview/1
+< content-type: text/html; charset=utf-8
+< date: Sun, 27 Dec 2026 00:03:47 GMT
+< expires: Mon, 01 Jan 1990 00:00:00 GMT
+< pragma: no-cache
+< strict-transport-security: max-age=31536000; includeSubDomains; preload
+< x-content-type-options: nosniff
+< x-errorid: 400, STHH-26,EPRRS-216,EPRRS-190,EPR-103,FHEH-39,GSI-277,GSI-119,GSI-156,RR-115;AS-53,GGS-198,GFDF-158,GFDF-161,AHF-31,UPC-210,VF-122,AHF-31,VF-35,UPC-210,RF-48,AHF-31,UPC-210,GEHF-31,UPC-210,UP-189,RP-118,MF-147,MS-106,GM-403,DFDESF-274,TFGNFC-98,SCF-53,TFGNFC-98,GQF-46,TFGNFC-98,MF-149,GGF-202,TFGNFC-98,EBQCF-45,TFGNFC-98,OGCWF-48,TFGNFC-98,HMF-134,TFGNFC-98,STQF-42,TFGNFC-98,AF-174,AF-126,TFGNFC-88,GFF-174,TFGNFC-98,STSFSPSF-160,GFFFCW-266,GFFFCW-266,GFFFCW-266,GFFFCW-266,GFFFCW-266,GFFFCW-266,GFFFCW-266,STSFSPSF-160,TFGNFC-98,TFG-42,GFFGAF-234,AF-122,TFGNFC-98,SCZFI-159,TFGNFC-98,CRF-88,TFGNFC-98,SSF-26,TFGNFC-98,GUUAF-106,TFGNFC-98,TFG-42,TFGNFC-98,MHF-105,TFGNFC-98,EF-77,TFGNFC-98,GAEF-70,TFGNFC-98,GBLHCF-111,TFGNFC-98,STSF-119,TFGNFC-98,SF-52,TFGNFC-98,TTLF-155,TFGNFC-98,TFG-42,DF-168,DF-57,GSI-245,GSI-119,GSI-156,RR-115
+< x-frame-options: SAMEORIGIN
+< x-request-id: 69678ea9be6a41f9940f92452d74751b
+< x-xss-protection: 0
+< alt-svc: h3=":443"; ma=2592000,h3-29=":443"; ma=2592000
+< 
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+* TLSv1.2 (IN), TLS header, Supplemental data (23):
+{ [5 bytes data]
+100  1838    0  1838    0     0  11347      0 --:--:-- --:--:-- --:--:-- 11345
+* Connection #0 to host android.googlesource.com left intact
+curl exit code: 0
+-rw-r--r-- 1 runner runner 1838 Dec 27 00:03 clang.tar.gz
+clang.tar.gz: HTML document, ASCII text, with very long lines (1613)
+
+gzip: stdin: not in gzip format
+tar: Child returned status 1
+tar: Error is not recoverable: exiting now
+tar exit code: 2
