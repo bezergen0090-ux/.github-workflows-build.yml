@@ -76,7 +76,19 @@ jobs:
       - name: Collect all built .ko files
         if: steps.build_mod.outcome == 'success'
         run: |
-          mkdir -p /tmp/mt76x0u-modules
+          mkdir -p /tmp/mt76x0u-modules debug
+          {
+            echo "=== find .ko under mt76 ==="
+            find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" 2>&1
+            echo "=== tail of build.log (config + build errors) ==="
+            grep -i "MT76" /home/runner/gki/kernel/.config 2>&1
+            tail -c 15000 /tmp/build.log
+          } > debug/collect.log
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add debug/collect.log
+          git commit -m "ci: debug collect step" || echo "nothing to commit"
+          git push || echo "push failed"
           find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" -exec cp {} /tmp/mt76x0u-modules/ \;
           ls -la /tmp/mt76x0u-modules/
 
