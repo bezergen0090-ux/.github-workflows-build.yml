@@ -30,17 +30,17 @@ jobs:
         run: |
           set +e
           mkdir -p ~/toolchain && cd ~/toolchain
-          curl -v -L -A "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0 Safari/537.36" -o clang.tar.gz https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-kernel-build-2022/clang-r416183b.tar.gz > /tmp/clang_dl.log 2>&1
-          CURL_RC=$?
-          echo "curl exit code: $CURL_RC" >> /tmp/clang_dl.log
-          ls -la clang.tar.gz >> /tmp/clang_dl.log 2>&1
-          file clang.tar.gz >> /tmp/clang_dl.log 2>&1
-          echo "=== BODY ===" >> /tmp/clang_dl.log
-          cat clang.tar.gz >> /tmp/clang_dl.log
-          tar -xzf clang.tar.gz >> /tmp/clang_dl.log 2>&1
-          TAR_RC=$?
-          echo "tar exit code: $TAR_RC" >> /tmp/clang_dl.log
-          if [ $CURL_RC -ne 0 ] || [ $TAR_RC -ne 0 ]; then
+          {
+            git clone --filter=blob:none --no-checkout --depth 1 -b master-kernel-build-2022 https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86 clang-repo
+            cd clang-repo
+            git sparse-checkout init --cone
+            git sparse-checkout set clang-r416183b
+            git checkout master-kernel-build-2022
+            ls -la clang-r416183b/bin
+          } > /tmp/clang_dl.log 2>&1
+          RC=$?
+          echo "pipeline exit code: $RC" >> /tmp/clang_dl.log
+          if [ $RC -ne 0 ] || [ ! -x ~/toolchain/clang-repo/clang-r416183b/bin/clang ]; then
             exit 1
           fi
 
@@ -60,7 +60,7 @@ jobs:
         if: steps.clang_dl.outcome == 'success'
         run: |
           cd ~/gki/kernel
-          export PATH=~/toolchain/bin:$PATH
+          export PATH=~/toolchain/clang-repo/clang-r416183b/bin:$PATH
           make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
           ./scripts/config --enable CONFIG_MAC80211
           ./scripts/config --module CONFIG_MT7601U
