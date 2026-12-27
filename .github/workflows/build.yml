@@ -55,8 +55,10 @@ jobs:
             ./scripts/config --module CONFIG_MT76x0U
             ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-            echo "=== grep MT76 in .config ==="
-            grep MT76 .config
+            echo "=== relevant .config values ==="
+            grep -E "^CONFIG_(USB|USB_SUPPORT|WLAN|WLAN_VENDOR_MEDIATEK|CFG80211|MAC80211|MT76)" .config /dev/null
+            echo "=== commented-out relevant symbols ==="
+            grep -E "^# CONFIG_(USB|USB_SUPPORT|WLAN|WLAN_VENDOR_MEDIATEK|CFG80211|MAC80211|MT76)" .config /dev/null
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt76 modules
           } > /tmp/build.log 2>&1
