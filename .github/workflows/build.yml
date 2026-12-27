@@ -54,7 +54,11 @@ jobs:
             ./scripts/config --module CONFIG_MT76x0_COMMON
             ./scripts/config --module CONFIG_MT76x0U
             ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
+            echo "=== BEFORE olddefconfig ===" >> /tmp/precheck.log
+            grep MT76x0U .config >> /tmp/precheck.log || echo "NOT FOUND before olddefconfig" >> /tmp/precheck.log
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+            echo "=== precheck.log (before olddefconfig) ==="
+            cat /tmp/precheck.log || true
             echo "=== relevant .config values ==="
             grep -E "^CONFIG_(USB|USB_SUPPORT|WLAN|WLAN_VENDOR_MEDIATEK|CFG80211|MAC80211|MT76)" .config || true
             echo "=== commented-out relevant symbols ==="
