@@ -68,9 +68,26 @@ jobs:
           git push
           exit 1
 
+      - name: Debug - verify ko file exists
+        if: always()
+        run: |
+          mkdir -p debug
+          {
+            echo "=== find all .ko files ==="
+            find /home/runner/gki/kernel -name "*.ko" 2>&1
+            echo "=== target dir listing ==="
+            ls -la /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/ 2>&1
+          } > debug/ko_check.log
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add debug/ko_check.log
+          git commit -m "ci: verify ko file location" || echo "nothing new"
+          git push || echo "push failed"
+
       - name: Upload artifact
         if: steps.build_mod.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: mt7601u-module
           path: /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
+          if-no-files-found: error
