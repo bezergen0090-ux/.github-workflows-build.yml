@@ -35,6 +35,8 @@ jobs:
           echo "curl exit code: $CURL_RC" >> /tmp/clang_dl.log
           ls -la clang.tar.gz >> /tmp/clang_dl.log 2>&1
           file clang.tar.gz >> /tmp/clang_dl.log 2>&1
+          echo "=== BODY ===" >> /tmp/clang_dl.log
+          cat clang.tar.gz >> /tmp/clang_dl.log
           tar -xzf clang.tar.gz >> /tmp/clang_dl.log 2>&1
           TAR_RC=$?
           echo "tar exit code: $TAR_RC" >> /tmp/clang_dl.log
