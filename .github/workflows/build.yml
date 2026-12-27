@@ -47,13 +47,13 @@ jobs:
             clang --version
             file "$(which clang)"
             echo "=== starting build ==="
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- gki_defconfig
             ./scripts/config --enable CONFIG_MAC80211
             ./scripts/config --module CONFIG_MT7601U
             ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 olddefconfig
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 modules_prepare
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 M=drivers/net/wireless/mediatek/mt7601u modules
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt7601u modules
           } > /tmp/build.log 2>&1
 
       - name: Save debug log on failure
