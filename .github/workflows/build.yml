@@ -82,9 +82,8 @@ jobs:
           {
             echo "=== find .ko under mt76 ==="
             find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" 2>&1
-            echo "=== tail of build.log (config + build errors) ==="
-            grep -i "MT76" /home/runner/gki/kernel/.config 2>&1
-            tail -c 15000 /tmp/build.log
+            echo "=== config dump section from build.log ==="
+            awk "/relevant .config values/,/MODPOST/" /tmp/build.log
           } > debug/collect.log
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
