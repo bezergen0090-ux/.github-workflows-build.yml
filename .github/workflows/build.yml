@@ -26,52 +26,52 @@ jobs:
 
       - name: Download correct Clang toolchain
         id: clang_dl
+        run: |
+          mkdir -p ~/toolchain/clang-repo && cd ~/toolchain/clang-repo
+          git init
+          git remote add origin https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86
+          git config core.sparseCheckout true
+          echo "clang-r416183b/*" > .git/info/sparse-checkout
+          git fetch --filter=blob:none --depth=1 origin 8fd13dca1a6dfbc43fc54b2408d49199981c387b
+          git checkout FETCH_HEAD
+          ls -la clang-r416183b/bin
+
+      - name: Configure and build mt7601u.ko
+        id: build_mod
         continue-on-error: true
         run: |
           set +e
-          mkdir -p ~/toolchain/clang-repo && cd ~/toolchain/clang-repo
           {
-            git init
-            git remote add origin https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86
-            git config core.sparseCheckout true
-            echo "clang-r416183b/*" > .git/info/sparse-checkout
-            git fetch --filter=blob:none --depth=1 origin 8fd13dca1a6dfbc43fc54b2408d49199981c387b
-            git checkout FETCH_HEAD
-            ls -la clang-r416183b/bin
-          } > /tmp/clang_dl.log 2>&1
+            cd ~/gki/kernel
+            export PATH=~/toolchain/clang-repo/clang-r416183b/bin:$PATH
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
+            ./scripts/config --enable CONFIG_MAC80211
+            ./scripts/config --module CONFIG_MT7601U
+            ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 olddefconfig
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 modules_prepare
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 M=drivers/net/wireless/mediatek/mt7601u modules
+          } > /tmp/build.log 2>&1
           RC=$?
-          echo "pipeline exit code: $RC" >> /tmp/clang_dl.log
-          if [ $RC -ne 0 ] || [ ! -x ~/toolchain/clang-repo/clang-r416183b/bin/clang ]; then
+          echo "build exit code: $RC" >> /tmp/build.log
+          if [ $RC -ne 0 ]; then
             exit 1
           fi
 
       - name: Save debug log on failure
-        if: steps.clang_dl.outcome == 'failure'
+        if: steps.build_mod.outcome == 'failure'
         run: |
           mkdir -p debug
-          cp /tmp/clang_dl.log debug/clang_download.log
+          tail -c 60000 /tmp/build.log > debug/build.log
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
-          git add debug/clang_download.log
-          git commit -m "ci: save clang download debug log"
+          git add debug/build.log
+          git commit -m "ci: save build debug log"
           git push
           exit 1
 
-      - name: Configure and build mt7601u.ko
-        if: steps.clang_dl.outcome == 'success'
-        run: |
-          cd ~/gki/kernel
-          export PATH=~/toolchain/clang-repo/clang-r416183b/bin:$PATH
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 gki_defconfig
-          ./scripts/config --enable CONFIG_MAC80211
-          ./scripts/config --module CONFIG_MT7601U
-          ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 olddefconfig
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 modules_prepare
-          make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 M=drivers/net/wireless/mediatek/mt7601u modules
-
       - name: Upload artifact
-        if: steps.clang_dl.outcome == 'success'
+        if: steps.build_mod.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: mt7601u-module
