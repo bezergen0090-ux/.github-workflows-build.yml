@@ -1,10 +1,15 @@
 name: Build mt7601u.ko for GKI 5.10.209
 on: [workflow_dispatch]
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-22.04
     steps:
+      - uses: actions/checkout@v4
+
       - name: Install dependencies
         run: |
           sudo apt-get update
@@ -20,12 +25,37 @@ jobs:
           echo "-android12-9-00019-g4ea09a298bb4-ab12292661" > localversion
 
       - name: Download correct Clang toolchain
+        id: clang_dl
+        continue-on-error: true
         run: |
+          set +e
           mkdir -p ~/toolchain && cd ~/toolchain
-          curl -L -o clang.tar.gz https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-kernel-build-2022/clang-r416183b.tar.gz
-          tar -xzf clang.tar.gz
+          curl -v -L -o clang.tar.gz https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/master-kernel-build-2022/clang-r416183b.tar.gz > /tmp/clang_dl.log 2>&1
+          CURL_RC=$?
+          echo "curl exit code: $CURL_RC" >> /tmp/clang_dl.log
+          ls -la clang.tar.gz >> /tmp/clang_dl.log 2>&1
+          file clang.tar.gz >> /tmp/clang_dl.log 2>&1
+          tar -xzf clang.tar.gz >> /tmp/clang_dl.log 2>&1
+          TAR_RC=$?
+          echo "tar exit code: $TAR_RC" >> /tmp/clang_dl.log
+          if [ $CURL_RC -ne 0 ] || [ $TAR_RC -ne 0 ]; then
+            exit 1
+          fi
+
+      - name: Save debug log on failure
+        if: steps.clang_dl.outcome == 'failure'
+        run: |
+          mkdir -p debug
+          cp /tmp/clang_dl.log debug/clang_download.log
+          git config user.name "ci-bot"
+          git config user.email "ci-bot@users.noreply.github.com"
+          git add debug/clang_download.log
+          git commit -m "ci: save clang download debug log"
+          git push
+          exit 1
 
       - name: Configure and build mt7601u.ko
+        if: steps.clang_dl.outcome == 'success'
         run: |
           cd ~/gki/kernel
           export PATH=~/toolchain/bin:$PATH
@@ -38,6 +68,7 @@ jobs:
           make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 M=drivers/net/wireless/mediatek/mt7601u modules
 
       - name: Upload artifact
+        if: steps.clang_dl.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
           name: mt7601u-module
