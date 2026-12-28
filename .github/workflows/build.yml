@@ -52,10 +52,15 @@ jobs:
             ./scripts/config --module CONFIG_MT76x02_LIB
             ./scripts/config --module CONFIG_MT76x02_USB
             ./scripts/config --module CONFIG_MT76x0_COMMON
-            ./scripts/config --module CONFIG_MT76x0U
+            echo "=== scripts/config call for MT76x0U, verbose ===" >> /tmp/precheck.log
+            ls -la scripts/config >> /tmp/precheck.log 2>&1
+            ./scripts/config --module CONFIG_MT76x0U >> /tmp/precheck.log 2>&1
+            echo "exit code: $?" >> /tmp/precheck.log
             ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
             echo "=== BEFORE olddefconfig ===" >> /tmp/precheck.log
             grep MT76x0U .config >> /tmp/precheck.log || echo "NOT FOUND before olddefconfig" >> /tmp/precheck.log
+            echo "=== last 15 lines of .config ===" >> /tmp/precheck.log
+            tail -15 .config >> /tmp/precheck.log
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
             echo "=== precheck.log (before olddefconfig) ==="
             cat /tmp/precheck.log || true
