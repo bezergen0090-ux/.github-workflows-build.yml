@@ -2,6 +2,22 @@
 === config dump section from build.log ===
 === BEFORE olddefconfig ===
 NOT FOUND before olddefconfig
+=== last 15 lines of .config ===
+# CONFIG_FAULT_INJECTION is not set
+CONFIG_ARCH_HAS_KCOV=y
+CONFIG_CC_HAS_SANCOV_TRACE_PC=y
+# CONFIG_KCOV is not set
+# CONFIG_RUNTIME_TESTING_MENU is not set
+# CONFIG_MEMTEST is not set
+# end of Kernel Testing and Coverage
+# end of Kernel hacking
+CONFIG_MAC80211=y
+CONFIG_MT76_CORE=m
+CONFIG_MT76_USB=m
+CONFIG_MT76X02_LIB=m
+CONFIG_MT76X02_USB=m
+CONFIG_MT76X0_COMMON=m
+CONFIG_MT76X0U=m
 === relevant .config values ===
 CONFIG_CFG80211=y
 CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y
