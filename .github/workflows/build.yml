@@ -47,37 +47,13 @@ jobs:
             ./scripts/config --enable CONFIG_MAC80211
             ./scripts/config --enable CONFIG_USB
             ./scripts/config --enable CONFIG_WLAN_VENDOR_MEDIATEK
-            ./scripts/config --module CONFIG_MT76_CORE
-            ./scripts/config --module CONFIG_MT76_USB
-            ./scripts/config --module CONFIG_MT76x02_LIB
-            ./scripts/config --module CONFIG_MT76x02_USB
-            ./scripts/config --module CONFIG_MT76x0_COMMON
-            echo "=== scripts/config call for MT76x0U, verbose ===" >> /tmp/precheck.log
-            ls -la scripts/config >> /tmp/precheck.log 2>&1
-            ./scripts/config --module CONFIG_MT76x0U >> /tmp/precheck.log 2>&1
-            echo "exit code: $?" >> /tmp/precheck.log
             ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
-            echo "=== BEFORE olddefconfig ===" >> /tmp/precheck.log
-            grep MT76x0U .config >> /tmp/precheck.log || echo "NOT FOUND before olddefconfig" >> /tmp/precheck.log
-            echo "=== last 15 lines of .config ===" >> /tmp/precheck.log
-            tail -15 .config >> /tmp/precheck.log
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-            echo "=== AFTER first olddefconfig ===" >> /tmp/precheck.log
-            grep -E "CONFIG_MT76" .config >> /tmp/precheck.log || true
-            ./scripts/config --module CONFIG_MT76_CORE
-            ./scripts/config --module CONFIG_MT76_USB
-            ./scripts/config --module CONFIG_MT76x02_LIB
-            ./scripts/config --module CONFIG_MT76x02_USB
-            ./scripts/config --module CONFIG_MT76x0_COMMON
-            ./scripts/config --module CONFIG_MT76x0U
-            echo "=== AFTER re-forcing (no second olddefconfig yet) ===" >> /tmp/precheck.log
-            grep -E "CONFIG_MT76" .config >> /tmp/precheck.log || true
-            echo "=== precheck.log (before olddefconfig) ==="
-            cat /tmp/precheck.log || true
-            echo "=== relevant .config values ==="
-            grep -E "^CONFIG_(USB|USB_SUPPORT|WLAN|WLAN_VENDOR_MEDIATEK|CFG80211|MAC80211|MT76)" .config || true
-            echo "=== commented-out relevant symbols ==="
-            grep -E "^# CONFIG_(USB|USB_SUPPORT|WLAN|WLAN_VENDOR_MEDIATEK|CFG80211|MAC80211|MT76)" .config || true
+            sed -i "s/^# CONFIG_MT76x0U is not set\$/CONFIG_MT76x0U=m/" .config
+            grep -c "CONFIG_MT76x0U=m" .config
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+            echo "=== final .config MT76 state ==="
+            grep -E "CONFIG_MT76" .config || true
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt76 modules
           } > /tmp/build.log 2>&1
@@ -95,28 +71,9 @@ jobs:
           exit 1
 
       - name: Collect all built .ko files
-        if: always()
+        if: steps.build_mod.outcome == 'success'
         run: |
-          mkdir -p /tmp/mt76x0u-modules debug
-          {
-            echo "=== find .ko under mt76 ==="
-            find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" 2>&1
-            echo "=== config dump section from build.log ==="
-            awk "/BEFORE olddefconfig/,/MODPOST/" /tmp/build.log
-            echo "=== mediatek/Kconfig ==="
-            cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/Kconfig 2>&1
-            echo "=== mt76/Kconfig ==="
-            cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76/Kconfig 2>&1
-            echo "=== mt76/mt76x0/Kconfig ==="
-            cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76/mt76x0/Kconfig 2>&1
-            echo "=== .config.old vs .config diff hint: search MT76x0U context ==="
-            grep -B3 -A3 "MT76x0U" /home/runner/gki/kernel/.config 2>&1
-          } > debug/collect.log
-          git config user.name "ci-bot"
-          git config user.email "ci-bot@users.noreply.github.com"
-          git add debug/collect.log
-          git commit -m "ci: debug collect step" || echo "nothing to commit"
-          git push || echo "push failed"
+          mkdir -p /tmp/mt76x0u-modules
           find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" -exec cp {} /tmp/mt76x0u-modules/ \;
           ls -la /tmp/mt76x0u-modules/
 
