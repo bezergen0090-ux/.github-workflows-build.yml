@@ -1,5 +1,7 @@
 === find .ko under mt76 ===
 === config dump section from build.log ===
+=== BEFORE olddefconfig ===
+NOT FOUND before olddefconfig
 === relevant .config values ===
 CONFIG_CFG80211=y
 CONFIG_CFG80211_REQUIRE_SIGNED_REGDB=y
