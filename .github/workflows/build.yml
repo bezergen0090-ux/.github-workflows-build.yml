@@ -87,7 +87,7 @@ jobs:
             echo "=== find .ko under mt76 ==="
             find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" 2>&1
             echo "=== config dump section from build.log ==="
-            awk "/relevant .config values/,/MODPOST/" /tmp/build.log
+            awk "/BEFORE olddefconfig/,/MODPOST/" /tmp/build.log
             echo "=== mediatek/Kconfig ==="
             cat /home/runner/gki/kernel/drivers/net/wireless/mediatek/Kconfig 2>&1
             echo "=== mt76/Kconfig ==="
