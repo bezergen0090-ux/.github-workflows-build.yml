@@ -62,6 +62,16 @@ jobs:
             echo "=== last 15 lines of .config ===" >> /tmp/precheck.log
             tail -15 .config >> /tmp/precheck.log
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
+            echo "=== AFTER first olddefconfig ===" >> /tmp/precheck.log
+            grep -E "CONFIG_MT76" .config >> /tmp/precheck.log || true
+            ./scripts/config --module CONFIG_MT76_CORE
+            ./scripts/config --module CONFIG_MT76_USB
+            ./scripts/config --module CONFIG_MT76x02_LIB
+            ./scripts/config --module CONFIG_MT76x02_USB
+            ./scripts/config --module CONFIG_MT76x0_COMMON
+            ./scripts/config --module CONFIG_MT76x0U
+            echo "=== AFTER re-forcing (no second olddefconfig yet) ===" >> /tmp/precheck.log
+            grep -E "CONFIG_MT76" .config >> /tmp/precheck.log || true
             echo "=== precheck.log (before olddefconfig) ==="
             cat /tmp/precheck.log || true
             echo "=== relevant .config values ==="
