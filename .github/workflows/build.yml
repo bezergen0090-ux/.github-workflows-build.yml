@@ -1,4 +1,4 @@
-name: Build mt76x0u for GKI 5.10.209
+name: Build mt7601u.ko for GKI 5.10.209 (patched)
 on: [workflow_dispatch]
 
 permissions:
@@ -24,6 +24,14 @@ jobs:
           git checkout FETCH_HEAD
           echo "-android12-9-00019-g4ea09a298bb4-ab12292661" > localversion
 
+      - name: Patch out firmware_request_cache (unresolved symbol on real device kernel)
+        run: |
+          cd ~/gki/kernel
+          grep -n "firmware_request_cache" drivers/net/wireless/mediatek/mt7601u/mcu.c
+          sed -i "s/return firmware_request_cache(dev->dev, MT7601U_FIRMWARE);/return 0;/" drivers/net/wireless/mediatek/mt7601u/mcu.c
+          echo "=== after patch ==="
+          grep -n "firmware_request_cache\|return 0;" drivers/net/wireless/mediatek/mt7601u/mcu.c
+
       - name: Download correct Clang toolchain
         run: |
           mkdir -p ~/toolchain/clang-repo && cd ~/toolchain/clang-repo
@@ -34,7 +42,7 @@ jobs:
           git fetch --filter=blob:none --depth=1 origin 8fd13dca1a6dfbc43fc54b2408d49199981c387b
           git checkout FETCH_HEAD
 
-      - name: Configure and build mt76x0u
+      - name: Configure and build mt7601u.ko
         id: build_mod
         continue-on-error: true
         run: |
@@ -49,13 +57,13 @@ jobs:
             ./scripts/config --enable CONFIG_WLAN_VENDOR_MEDIATEK
             ./scripts/config --disable CONFIG_LOCALVERSION_AUTO
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-            sed -i "s/^# CONFIG_MT76x0U is not set\$/CONFIG_MT76x0U=m/" .config
-            grep -c "CONFIG_MT76x0U=m" .config
+            sed -i "s/^# CONFIG_MT7601U is not set\$/CONFIG_MT7601U=m/" .config
+            grep -c "CONFIG_MT7601U=m" .config
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- olddefconfig
-            echo "=== final .config MT76 state ==="
-            grep -E "CONFIG_MT76" .config || true
+            echo "=== final .config state ==="
+            grep -E "CONFIG_MT7601U" .config || true
             make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- modules_prepare
-            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt76 modules
+            make ARCH=arm64 CC=clang LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- M=drivers/net/wireless/mediatek/mt7601u modules
           } > /tmp/build.log 2>&1
 
       - name: Save debug log on failure
@@ -66,21 +74,14 @@ jobs:
           git config user.name "ci-bot"
           git config user.email "ci-bot@users.noreply.github.com"
           git add debug/build.log
-          git commit -m "ci: save mt76x0u build debug log"
+          git commit -m "ci: save patched mt7601u build debug log"
           git push
           exit 1
-
-      - name: Collect all built .ko files
-        if: steps.build_mod.outcome == 'success'
-        run: |
-          mkdir -p /tmp/mt76x0u-modules
-          find /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt76 -name "*.ko" -exec cp {} /tmp/mt76x0u-modules/ \;
-          ls -la /tmp/mt76x0u-modules/
 
       - name: Upload artifact
         if: steps.build_mod.outcome == 'success'
         uses: actions/upload-artifact@v4
         with:
-          name: mt76x0u-modules
-          path: /tmp/mt76x0u-modules/*.ko
+          name: mt7601u-module-patched
+          path: /home/runner/gki/kernel/drivers/net/wireless/mediatek/mt7601u/mt7601u.ko
           if-no-files-found: error
